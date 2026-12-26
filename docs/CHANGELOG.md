@@ -8,6 +8,7 @@
 - Aviso de privacidade na 1ª visita com “Aceitar” e “Não guardar”; o rascunho só é salvo com aceite; “Preferências de privacidade” no rodapé; aceite da política no envio do pedido.
 - Páginas de condições, privacidade e 404 redesenhadas no estilo do site.
 - Correção: cartões de “Informações importantes” alinhados ao topo.
+- Menu: “Informações” agora abre /condicoes.
 
 ## auditoria-producao (26/12/2026, 2ª rodada) — em revisão, não publicado
 ### Decisões da proprietária aplicadas

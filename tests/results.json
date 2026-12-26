@@ -3,7 +3,7 @@
     "id": "SEC-01",
     "teste": "Cabeçalho CSP presente",
     "status": "APROVADO",
-    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-I2DAqWr/o4df4kT4MkHV"
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-uyqNDtUrUofUqEwMLvkm"
   },
   {
     "id": "SEC-02",
@@ -166,6 +166,12 @@
       "reabre pelo rodapé": true,
       "rascunho após 'Aceitar'": true
     }
+  },
+  {
+    "id": "UX-03",
+    "teste": "Menu: Informações abre Condições de encomenda",
+    "status": "APROVADO",
+    "evidencia": "http://127.0.0.1:8931/condicoes"
   },
   {
     "id": "FUN-09",

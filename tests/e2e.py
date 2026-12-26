@@ -202,6 +202,13 @@ async def main():
               {"aparece na 1ª visita": vis, "rascunho após 'Não guardar'": draft_nao, "reaparece sozinho": vis2, "reabre pelo rodapé": vis3, "rascunho após 'Aceitar'": bool(draft_ok)})
         await ctx.close()
 
+        # ---------- Menu: Informações leva às condições ----------
+        ctx = await new_ctx(b); pg = await ctx.new_page(); await fresh(pg)
+        await pg.click("button[aria-label*='enu' i]"); await pg.wait_for_timeout(500)
+        await pg.get_by_role("link", name="Informações").click(); await pg.wait_for_timeout(800)
+        check("UX-03", "Menu: Informações abre Condições de encomenda", pg.url.rstrip("/").endswith("/condicoes"), pg.url)
+        await ctx.close()
+
         # ---------- Alergênicos e textos ----------
         ctx = await new_ctx(b); pg = await ctx.new_page()
         await fresh(pg, "#cardapio"); await pg.wait_for_timeout(600)
