@@ -208,6 +208,12 @@ async def main():
         await pg.get_by_role("link", name="Informações").click(); await pg.wait_for_timeout(800)
         check("UX-03", "Menu: Informações abre Condições de encomenda", pg.url.rstrip("/").endswith("/condicoes"), pg.url)
         await ctx.close()
+        ctx = await new_ctx(b, 1366, 900); pg = await ctx.new_page(); await fresh(pg)
+        mob = ["Início", "Galeria", "Cardápio", "Informações"]
+        desk = [x.strip() for x in await pg.locator("nav.nav a").all_inner_texts()]
+        await pg.locator("nav.nav a", has_text="Informações").click(); await pg.wait_for_timeout(800)
+        check("UX-04", "Menu desktop tem as mesmas seções do menu do celular", desk == mob and pg.url.rstrip("/").endswith("/condicoes"), {"desktop": desk, "abriu": pg.url})
+        await ctx.close()
 
         # ---------- Alergênicos e textos ----------
         ctx = await new_ctx(b); pg = await ctx.new_page()

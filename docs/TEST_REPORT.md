@@ -3,7 +3,7 @@
 Execução: 26/12/2026, Chrome headless (Playwright), servidor local `tests/server.py` que aplica os cabeçalhos do `vercel.json`. WhatsApp interceptado: nada real enviado.
 Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py` · Resultado bruto: `tests/results.json`
 
-**Resultado: 32 de 32 aprovados** (4ª rodada).
+**Resultado: 33 de 33 aprovados** (5ª rodada).
 
 | ID | Teste | Status | Evidência |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py`
 | FUN-11 | Mensagem com alergênicos; resumo com Pix/cartão/dinheiro, faixas de cancelamento e aceite da política | APROVADO | |
 | FUN-12 | Página inicial com formas de pagamento e cancelamento por faixas | APROVADO | |
 | UX-03 | Menu: Informações abre Condições de encomenda | APROVADO | |
+| UX-04 | Menu desktop com as mesmas seções do celular (inclui Informações) | APROVADO | |
 | PRIV-03 | Aviso de privacidade: aparece na 1ª visita, “Não guardar” não salva nada, reabre pelo rodapé, “Aceitar” salva | APROVADO | |
 | FUN-02 | 5% só pelo botão “Começar com 5% OFF” | APROVADO | 351 com botão (cheio 370); sem botão, sem cupom |
 | FUN-03 | Desconto some se começar por outro botão | APROVADO | |
