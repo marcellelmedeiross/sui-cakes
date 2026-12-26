@@ -1,0 +1,185 @@
+[
+  {
+    "id": "SEC-01",
+    "teste": "Cabeçalho CSP presente",
+    "status": "APROVADO",
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-AKuhJPAqf1sVUANZkdKz"
+  },
+  {
+    "id": "SEC-02",
+    "teste": "Nenhuma violação de CSP nas 4 telas e 5 abas do cardápio",
+    "status": "APROVADO",
+    "evidencia": "0 violações"
+  },
+  {
+    "id": "QA-01",
+    "teste": "Console sem erros JavaScript",
+    "status": "APROVADO",
+    "evidencia": "0 erros"
+  },
+  {
+    "id": "SEC-H-x-frame-options",
+    "teste": "Cabeçalho x-frame-options",
+    "status": "APROVADO",
+    "evidencia": "DENY"
+  },
+  {
+    "id": "SEC-H-permissions-policy",
+    "teste": "Cabeçalho permissions-policy",
+    "status": "APROVADO",
+    "evidencia": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  },
+  {
+    "id": "SEC-H-x-content-type-options",
+    "teste": "Cabeçalho x-content-type-options",
+    "status": "APROVADO",
+    "evidencia": "nosniff"
+  },
+  {
+    "id": "SEC-H-referrer-policy",
+    "teste": "Cabeçalho referrer-policy",
+    "status": "APROVADO",
+    "evidencia": "strict-origin-when-cross-origin"
+  },
+  {
+    "id": "SEC-H-cross-origin-opener-policy",
+    "teste": "Cabeçalho cross-origin-opener-policy",
+    "status": "APROVADO",
+    "evidencia": "same-origin-allow-popups"
+  },
+  {
+    "id": "FUN-01",
+    "teste": "Massa Black soma R$ 20 (mesmo tamanho e recheio)",
+    "status": "APROVADO",
+    "evidencia": "Black 370 · Baunilha 350"
+  },
+  {
+    "id": "FUN-02",
+    "teste": "Desconto de 10% só pelo botão 10% OFF",
+    "status": "APROVADO",
+    "evidencia": "com botão: 333 (cheio 370); sem botão: cupom=False"
+  },
+  {
+    "id": "FUN-03",
+    "teste": "Desconto some ao começar por outro botão",
+    "status": "APROVADO",
+    "evidencia": "cupom na mensagem: False"
+  },
+  {
+    "id": "FUN-04",
+    "teste": "Mensagem marca o valor como estimativa sujeita à confirmação",
+    "status": "APROVADO",
+    "evidencia": [
+      "*Valor estimado do bolo:* R$ 370 · sujeito à confirmação da Sueli"
+    ]
+  },
+  {
+    "id": "FUN-05",
+    "teste": "Bentô sem Bem casado e com Massa branca",
+    "status": "APROVADO",
+    "evidencia": [
+      "Baunilha",
+      "Chocolate",
+      "Red velvet"
+    ]
+  },
+  {
+    "id": "FUN-06",
+    "teste": "Data: bloqueia passado e além do limite, aceita mínimo e máximo",
+    "status": "APROVADO",
+    "evidencia": {
+      "min": "2026-12-29",
+      "max": "2027-12-29",
+      "botão liberado": {
+        "ontem": false,
+        "min": true,
+        "max+1": false,
+        "max": true
+      }
+    }
+  },
+  {
+    "id": "SEC-03",
+    "teste": "Campos com limite de tamanho (maxlength)",
+    "status": "APROVADO",
+    "evidencia": {
+      "nome (tela)": 80,
+      "end (código)": true,
+      "desc (código)": true,
+      "link (código)": true
+    }
+  },
+  {
+    "id": "SEC-04",
+    "teste": "Nome com código HTML não executa",
+    "status": "APROVADO",
+    "evidencia": "window.__x indefinido"
+  },
+  {
+    "id": "SEC-05",
+    "teste": "Rascunho adulterado no navegador é descartado",
+    "status": "APROVADO",
+    "evidencia": {
+      "size": "",
+      "massa": "",
+      "rech": "",
+      "nome": "aaaaaaaaaaaaaaaaaaaa",
+      "data": "",
+      "cupom": "",
+      "pag": "",
+      "i": 0
+    }
+  },
+  {
+    "id": "UX-01",
+    "teste": "Após enviar: aviso de confirmação e opção de copiar o pedido",
+    "status": "APROVADO",
+    "evidencia": "Pedido pronto no WhatsApp.\n\nConfira a mensagem e toque em enviar. O pedido só fica confirmado depois da resposta da Sueli.\n\nO WhatsApp não abriu? Copiar o pedid"
+  },
+  {
+    "id": "UX-02",
+    "teste": "Sem rolagem horizontal de 320 a 1920 px (6 telas x 7 larguras)",
+    "status": "APROVADO",
+    "evidencia": "0 ocorrências"
+  },
+  {
+    "id": "SEO-01",
+    "teste": "Páginas novas respondem e endereço inexistente dá 404",
+    "status": "APROVADO",
+    "evidencia": {
+      "/privacidade": 200,
+      "/condicoes": 200,
+      "/robots.txt": 200,
+      "/sitemap.xml": 200,
+      "/og.jpg": 200,
+      "/fonts/jost.woff2": 200,
+      "/pagina-que-nao-existe": 404
+    }
+  },
+  {
+    "id": "SEO-02",
+    "teste": "Título, descrição, canonical, Open Graph e dados estruturados",
+    "status": "APROVADO",
+    "evidencia": {
+      "t": "Sui Cakes · Bolos personalizados em Lauro de Freitas e Salvador",
+      "d": "Confeitaria artesanal da Sueli em Lauro de Freitas e Salvador. Bolos personalizados em chantininho, long cake, bentô, cupcakes e bolos caseiros. Monte seu bolo, veja o valor estimado e envie o pedido pelo WhatsApp.",
+      "c": "https://sui-cakes.vercel.app/",
+      "og": "https://sui-cakes.vercel.app/og.jpg",
+      "ld": true,
+      "h1": 3,
+      "ext": []
+    }
+  },
+  {
+    "id": "PRIV-01",
+    "teste": "Nenhum recurso externo carregado (fontes locais, sem rastreadores)",
+    "status": "APROVADO",
+    "evidencia": "nenhum"
+  },
+  {
+    "id": "A11Y-01",
+    "teste": "axe-core WCAG 2.1 A/AA sem violações (7 telas x 2 larguras)",
+    "status": "APROVADO",
+    "evidencia": "0 violações"
+  }
+]
