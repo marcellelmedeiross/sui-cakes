@@ -38,7 +38,7 @@ async def new_ctx(b, w=390, h=844, bypass=False):
 
 async def fresh(pg, hash_="#inicio"):
     await pg.goto(U + "/" + hash_)
-    await pg.evaluate("localStorage.clear()")
+    await pg.evaluate("localStorage.clear(); localStorage.setItem('suicakes-privacidade','ok')")
     await pg.reload()
     await pg.wait_for_timeout(1500)
 
@@ -184,6 +184,48 @@ async def main():
               "Copiar o pedido" in done and "confirmado depois da resposta" in done, done[:160])
         await ctx.close()
 
+        # ---------- Privacidade: aviso e escolha ----------
+        ctx = await new_ctx(b); pg = await ctx.new_page()
+        await pg.goto(U + "/#inicio"); await pg.wait_for_timeout(1800)
+        vis = await pg.locator("#pv").is_visible()
+        await pg.click("[data-pv=nao]"); await pg.wait_for_timeout(200)
+        await pg.goto(U + "/#pedido"); await pg.wait_for_timeout(500)
+        await pg.click(".opt[data-v=bolo]"); await pg.click("#next"); await pg.wait_for_timeout(300)
+        draft_nao = await pg.evaluate(f"localStorage.getItem('{KEY}')")
+        await pg.goto(U + "/#inicio"); await pg.wait_for_timeout(1500)
+        vis2 = await pg.locator("#pv").is_visible()
+        await pg.click("[data-pv=abrir]"); await pg.wait_for_timeout(200); vis3 = await pg.locator("#pv").is_visible()
+        await pg.click("[data-pv=ok]"); await pg.wait_for_timeout(300)
+        draft_ok = await pg.evaluate(f"localStorage.getItem('{KEY}')")
+        check("PRIV-03", "Aviso de privacidade aparece na 1ª visita e respeita a escolha",
+              vis and draft_nao is None and not vis2 and vis3 and draft_ok is not None,
+              {"aparece na 1ª visita": vis, "rascunho após 'Não guardar'": draft_nao, "reaparece sozinho": vis2, "reabre pelo rodapé": vis3, "rascunho após 'Aceitar'": bool(draft_ok)})
+        await ctx.close()
+
+        # ---------- Alergênicos e textos ----------
+        ctx = await new_ctx(b); pg = await ctx.new_page()
+        await fresh(pg, "#cardapio"); await pg.wait_for_timeout(600)
+        leg = await pg.inner_text("#alergenicos")
+        chips = await pg.evaluate("[...document.querySelectorAll('#p-bolo .vcard')].filter(c=>c.querySelector('.algs')).map(c=>c.querySelector('.vnm').textContent+': '+c.querySelector('.algs').innerText.replace(/\\n/g,' '))")
+        mc = await pg.evaluate("[...document.querySelectorAll('#p-bolo .vcard')].find(c=>c.querySelector('.vnm').textContent==='Maracujá & chocolate')?.querySelector('.vds')?.textContent")
+        check("FUN-09", "Cardápio mostra alergênicos (legenda e recheios marcados)",
+              all(x in leg for x in ["Glúten", "Leite", "Ovos", "Oleaginosas", "Soja", "amendoim"]) and any("nozes" in c for c in chips), chips)
+        check("FUN-10", "Maracujá & chocolate sem menção a massa black", mc is not None and "black" not in mc.lower(), mc)
+        await fresh(pg, "#pedido"); await pg.click(".opt[data-v=bolo]"); await pg.click("#next"); await pg.click(".opt[data-v=M]"); await pg.click("#next")
+        await pg.click(".ing[data-k=massa] >> nth=0"); await pg.click("#next")
+        await pg.click(".ing[data-k=rech][data-v='Ninho & Nutella']"); await pg.click("#next"); await pg.click("#next")
+        if await pg.locator("#drop").count(): await pg.click("#next")
+        await pg.fill("#data", await pg.get_attribute("#data", "min")); await pg.click(".opt[data-v='Retirada']"); await pg.select_option("#hora", "15:00")
+        await pg.fill("#nome", "Teste"); await pg.click(".opt[data-v=Total]"); await pg.click("#next"); await pg.wait_for_timeout(300)
+        terms = await pg.inner_text(".terms"); m = await message(pg)
+        check("FUN-11", "Mensagem e resumo trazem alergênicos, Pix/cartão/dinheiro e regra de cancelamento",
+              "avelã e soja" in m and "Pix, cartão ou dinheiro" in terms and "8 dias ou mais" in terms and "política de privacidade" in terms,
+              [l for l in m.split("\n") if "Alerg" in l])
+        await fresh(pg, "#inicio"); home = await pg.inner_text("#combinados")
+        check("FUN-12", "Página inicial: formas de pagamento e cancelamento por faixas",
+              "Pix, cartão e dinheiro" in home and "8 dias ou mais antes" in home and "2 dias ou menos" in home, "ok" if "Pix" in home else home[:200])
+        await ctx.close()
+
         # ---------- Responsivo: sem rolagem horizontal ----------
         bad = []
         for w in [320, 360, 390, 768, 1024, 1366, 1920]:
@@ -192,7 +234,7 @@ async def main():
                 await pg.goto(U + "/#" + v); await pg.wait_for_timeout(900)
                 ov = await pg.evaluate("document.documentElement.scrollWidth - innerWidth")
                 if ov > 0: bad.append(f"{w}px {v}: +{ov}px")
-            for path in ["/privacidade", "/condicoes"]:
+            for path in ["/privacidade", "/condicoes", "/pagina-x"]:
                 await pg.goto(U + path); await pg.wait_for_timeout(200)
                 ov = await pg.evaluate("document.documentElement.scrollWidth - innerWidth")
                 if ov > 0: bad.append(f"{w}px {path}: +{ov}px")

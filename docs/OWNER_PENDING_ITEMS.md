@@ -13,12 +13,16 @@ Atualizado em 26/12/2026 com as respostas da Celle.
 - [x] Regra de cancelamento e reembolso (redigida; ver `/condicoes#cancelamento`)
 - [x] Supabase: não será usado; o pedido é confirmado no WhatsApp
 - [x] Link de referência removido do pedido
+- [x] Amendoim: nenhum recheio leva
+- [x] Maracujá & chocolate: sem cobrança extra de Black
+- [x] Formas de pagamento na página inicial
+- [x] Aviso de privacidade com escolha
 
 ## Ainda em aberto
 - [ ] Aprovar o texto da regra de cancelamento (e, se possível, revisão de advogado)
 - [ ] Pedidos por Uber Flash: quando é pago o restante de 50%? Hoje o site diz “na retirada” para todos
-- [ ] Alergênicos: além de glúten, leite e ovos, há castanhas, amendoim ou soja em algum produto ou na cozinha?
-- [ ] Recheio Maracujá & chocolate com massa black: cobra os R$ 20 da Black ou não?
+- [ ] Confirmar a soja: pelos rótulos, Nutella, Kinder Bueno e Oreo têm soja (lecitina). Conferir também os rótulos dos chocolates, granulados e confeitos usados
+- [ ] Confirmar se a cozinha pode deixar traços de nozes/avelã em outros bolos (se sim, avisar “pode conter”)
 - [ ] Publicar a branch em produção
 - [ ] Ativar MFA na Vercel e no GitHub e proteger a branch `main`
 - [ ] Opcional: apagar o projeto Supabase “sui-cakes”, que ficou sem uso

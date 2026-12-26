@@ -3,7 +3,7 @@
 Execução: 26/12/2026, Chrome headless (Playwright), servidor local `tests/server.py` que aplica os cabeçalhos do `vercel.json`. WhatsApp interceptado: nada real enviado.
 Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py` · Resultado bruto: `tests/results.json`
 
-**Resultado: 26 de 26 aprovados** (2ª rodada, após as decisões da proprietária).
+**Resultado: 31 de 31 aprovados** (3ª rodada).
 
 | ID | Teste | Status | Evidência |
 |---|---|---|---|
@@ -12,6 +12,11 @@ Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py`
 | QA-01 | Console sem erros | APROVADO | 0 erros |
 | SEC-H-* | X-Frame-Options, Permissions-Policy, nosniff, Referrer-Policy, COOP | APROVADO | 5 cabeçalhos |
 | FUN-01 | Black soma R$ 20 | APROVADO | bolo M: Black 370 · Baunilha 350 |
+| FUN-09 | Cardápio: legenda de alergênicos e recheios marcados | APROVADO | nozes, Nutella (2), Oreo |
+| FUN-10 | Maracujá & chocolate sem “massa black” | APROVADO | |
+| FUN-11 | Mensagem com alergênicos; resumo com Pix/cartão/dinheiro, faixas de cancelamento e aceite da política | APROVADO | |
+| FUN-12 | Página inicial com formas de pagamento e cancelamento por faixas | APROVADO | |
+| PRIV-03 | Aviso de privacidade: aparece na 1ª visita, “Não guardar” não salva nada, reabre pelo rodapé, “Aceitar” salva | APROVADO | |
 | FUN-02 | 5% só pelo botão “Começar com 5% OFF” | APROVADO | 351 com botão (cheio 370); sem botão, sem cupom |
 | FUN-03 | Desconto some se começar por outro botão | APROVADO | |
 | FUN-04 | Mensagem diz “sujeito à confirmação da Sueli” | APROVADO | |
@@ -24,7 +29,7 @@ Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py`
 | SEC-04 | HTML digitado no nome não executa | APROVADO | |
 | SEC-05 | Rascunho adulterado é descartado | APROVADO | XXL, recheio falso, nome 5000, data 1999, cupom falso, pagamento falso: todos limpos |
 | UX-01 | Tela final com aviso e “Copiar o pedido” | APROVADO | |
-| UX-02 | Sem rolagem horizontal em 320–1920 px | APROVADO | 6 telas × 7 larguras (1ª execução achou +1px na tabela da privacidade a 320 px; corrigido) |
+| UX-02 | Sem rolagem horizontal em 320–1920 px | APROVADO | 7 telas × 7 larguras (1ª execução achou +1px na tabela da privacidade a 320 px; corrigido) |
 | SEO-01 | Páginas novas 200; endereço inexistente 404 | APROVADO | |
 | SEO-02 | Título, descrição, canonical, OG, JSON-LD | APROVADO | |
 | PRIV-01 | Nenhum recurso externo | APROVADO | |

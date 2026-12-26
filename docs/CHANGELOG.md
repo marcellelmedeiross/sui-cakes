@@ -1,5 +1,14 @@
 # Changelog
 
+## auditoria-producao (26/12/2026, 3ª rodada) — em revisão, não publicado
+- Alergênicos com símbolos: legenda no cardápio, ícones nos recheios (cardápio e montagem), linha na mensagem e seção nas condições. Oleaginosas: nozes, Nutella, Kinder Bueno. Soja: Nutella, Kinder Bueno, Oreo (rótulos dos fabricantes).
+- Maracujá & chocolate sem “massa black” na descrição (sem cobrança extra).
+- Formas de pagamento (Pix, cartão, dinheiro) na página inicial e no passo de pagamento.
+- Cancelamento reescrito em 3 faixas claras (8+ dias, 7 a 3 dias, 2 ou menos) no cartão da página inicial, no resumo e nas condições.
+- Aviso de privacidade na 1ª visita com “Aceitar” e “Não guardar”; o rascunho só é salvo com aceite; “Preferências de privacidade” no rodapé; aceite da política no envio do pedido.
+- Páginas de condições, privacidade e 404 redesenhadas no estilo do site.
+- Correção: cartões de “Informações importantes” alinhados ao topo.
+
 ## auditoria-producao (26/12/2026, 2ª rodada) — em revisão, não publicado
 ### Decisões da proprietária aplicadas
 - Site só abre o WhatsApp: removida a gravação no Supabase (código e CSP).

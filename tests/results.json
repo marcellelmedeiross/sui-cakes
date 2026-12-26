@@ -3,7 +3,7 @@
     "id": "SEC-01",
     "teste": "Cabeçalho CSP presente",
     "status": "APROVADO",
-    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-JNQDZRQrflsPoqXgfQ6X"
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-I2DAqWr/o4df4kT4MkHV"
   },
   {
     "id": "SEC-02",
@@ -154,6 +154,49 @@
     "teste": "Após enviar: aviso de confirmação e opção de copiar o pedido",
     "status": "APROVADO",
     "evidencia": "Pedido pronto no WhatsApp.\n\nConfira a mensagem e toque em enviar. O pedido só fica confirmado depois da resposta da Sueli.\n\nO WhatsApp não abriu? Copiar o pedid"
+  },
+  {
+    "id": "PRIV-03",
+    "teste": "Aviso de privacidade aparece na 1ª visita e respeita a escolha",
+    "status": "APROVADO",
+    "evidencia": {
+      "aparece na 1ª visita": true,
+      "rascunho após 'Não guardar'": null,
+      "reaparece sozinho": false,
+      "reabre pelo rodapé": true,
+      "rascunho após 'Aceitar'": true
+    }
+  },
+  {
+    "id": "FUN-09",
+    "teste": "Cardápio mostra alergênicos (legenda e recheios marcados)",
+    "status": "APROVADO",
+    "evidencia": [
+      "Oreo & Ninho: Soja",
+      "Brigadeiro de nozes: Oleaginosas",
+      "Ninho & Nutella: Oleaginosas Soja",
+      "Morango & Nutella: Oleaginosas Soja"
+    ]
+  },
+  {
+    "id": "FUN-10",
+    "teste": "Maracujá & chocolate sem menção a massa black",
+    "status": "APROVADO",
+    "evidencia": "Brigadeiro de maracujá com brigadeiro de chocolate intenso"
+  },
+  {
+    "id": "FUN-11",
+    "teste": "Mensagem e resumo trazem alergênicos, Pix/cartão/dinheiro e regra de cancelamento",
+    "status": "APROVADO",
+    "evidencia": [
+      "*Alergênicos:* glúten, leite e ovos; o recheio contém avelã e soja (Nutella)"
+    ]
+  },
+  {
+    "id": "FUN-12",
+    "teste": "Página inicial: formas de pagamento e cancelamento por faixas",
+    "status": "APROVADO",
+    "evidencia": "ok"
   },
   {
     "id": "UX-02",
