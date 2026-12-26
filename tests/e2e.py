@@ -43,7 +43,7 @@ async def fresh(pg, hash_="#inicio"):
     await pg.wait_for_timeout(1500)
 
 
-async def to_review(pg, prod="bolo", size="M", massa=None, rech_idx=0, nome="Teste"):
+async def to_review(pg, prod="bolo", size="M", massa=None, rech_idx=0, nome="Teste", pag="Total"):
     if await pg.locator(f".opt[data-v={prod}]").count():
         await pg.click(f".opt[data-v={prod}]"); await pg.click("#next")
     await pg.click(f".opt[data-v={size}]"); await pg.click("#next")
@@ -56,7 +56,7 @@ async def to_review(pg, prod="bolo", size="M", massa=None, rech_idx=0, nome="Tes
     mn = await pg.get_attribute("#data", "min")
     await pg.fill("#data", mn)
     await pg.click(".opt[data-v='Retirada']"); await pg.select_option("#hora", "15:00")
-    await pg.fill("#nome", nome); await pg.click(".opt[data-v=Total]")
+    await pg.fill("#nome", nome); await pg.click(f".opt[data-v='{pag}']")
     await pg.click("#next"); await pg.wait_for_timeout(400)
 
 
@@ -102,7 +102,7 @@ async def main():
         await fresh(pg); await pg.locator("a[data-cupom]").first.click(); await pg.wait_for_timeout(500)
         await to_review(pg, massa="Black"); mA = await message(pg)
         await fresh(pg); await pg.locator(".hero3 a[data-start]").first.click(); await pg.wait_for_timeout(500)
-        await to_review(pg, massa="Black"); mB = await message(pg)
+        await to_review(pg, massa="Black", pag="50% + 50%"); mB = await message(pg)
         await fresh(pg); await pg.locator(".hero3 a[data-start]").first.click(); await pg.wait_for_timeout(500)
         await to_review(pg, massa="Baunilha"); mC = await message(pg)
         await fresh(pg); await pg.locator("a[data-cupom]").first.click(); await pg.wait_for_timeout(400)
@@ -111,11 +111,13 @@ async def main():
         await to_review(pg, massa="Baunilha"); mD = await message(pg)
         vA, vB, vC = valor(mA), valor(mB), valor(mC)
         check("FUN-01", "Massa Black soma R$ 20 (mesmo tamanho e recheio)", vB is not None and vC is not None and vB - vC == 20, f"Black {vB} · Baunilha {vC}")
-        check("FUN-02", "Desconto de 10% só pelo botão 10% OFF", "*Cupom:*" in mA and vA == round(vB * 0.9) and "*Cupom:*" not in mB,
+        check("FUN-02", "Desconto de 5% só pelo botão 5% OFF", "*Cupom:*" in mA and vA == vB - int(vB * 0.05 + 0.5) and "*Cupom:*" not in mB,
               f"com botão: {vA} (cheio {vB}); sem botão: cupom={'*Cupom:*' in mB}")
         check("FUN-03", "Desconto some ao começar por outro botão", "*Cupom:*" not in mD, "cupom na mensagem: " + str("*Cupom:*" in mD))
         check("FUN-04", "Mensagem marca o valor como estimativa sujeita à confirmação", "sujeito à confirmação da Sueli" in mB,
               [l for l in mB.split("\n") if "Valor" in l])
+        check("FUN-07", "Mensagem: 50% na retirada", "50% na encomenda e 50% na retirada" in mB and "na entrega" not in mB,
+              [l for l in mB.split("\n") if "Pagamento" in l])
         await fresh(pg, "#pedido"); await pg.click(".opt[data-v=bento]"); await pg.click("#next"); await pg.wait_for_timeout(200)
         if await pg.locator(".ing[data-k=massa]").count() == 0:
             await pg.click(".opt >> nth=0"); await pg.click("#next"); await pg.wait_for_timeout(200)
@@ -140,7 +142,7 @@ async def main():
         # limites de campo
         lens = {"nome (tela)": await pg.evaluate("document.getElementById('nome').maxLength")}
         src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")).read()
-        for campo, n in [("end", 160), ("desc", 600), ("link", 300)]:
+        for campo, n in [("end", 160), ("desc", 600)]:
             lens[campo + " (código)"] = src.count(f'id="{campo}" data-f="{campo}"') > 0 and all(f'maxlength="{n}"' in src for _ in [0])
         check("SEC-03", "Campos com limite de tamanho (maxlength)", lens["nome (tela)"] == 80 and all(v is True for k, v in lens.items() if "código" in k), lens)
 
@@ -160,6 +162,16 @@ async def main():
         check("SEC-05", "Rascunho adulterado no navegador é descartado", ok,
               {k: (st2.get(k)[:20] if isinstance(st2.get(k), str) else st2.get(k)) for k in ["size", "massa", "rech", "nome", "data", "cupom", "pag", "i"]})
 
+        # nenhum campo de link e nenhuma chamada de rede ao enviar
+        await fresh(pg, "#pedido"); reqs = []
+        pg.on("request", lambda r: reqs.append(r.url) if not r.url.startswith(U) and not r.url.startswith("data:") and not r.url.startswith("blob:") else None)
+        links = 0
+        await pg.click(".opt[data-v=bolo]"); await pg.click("#next"); await pg.click(".opt[data-v=M]"); await pg.click("#next")
+        await pg.click(".ing[data-k=massa] >> nth=0"); await pg.click("#next"); await pg.click(".ing[data-k=rech] >> nth=0"); await pg.click("#next")
+        links += await pg.locator("#link").count(); await pg.click("#next")
+        if await pg.locator("#drop").count(): links += await pg.locator("#link").count(); await pg.click("#next")
+        check("FUN-08", "Sem campo de link de referência", links == 0, f"campos #link encontrados: {links}")
+
         # tela final: botão copiar
         await fresh(pg, "#pedido"); await to_review(pg); await pg.check("#aceite")
         pop = asyncio.ensure_future(ctx.wait_for_event("page", timeout=4000))
@@ -167,6 +179,7 @@ async def main():
         try: await (await pop).close()
         except Exception: pass
         done = await pg.inner_text("#done") if await pg.locator("#done").count() else ""
+        check("PRIV-02", "Enviar o pedido não grava nada fora: só abre o WhatsApp", all("wa.me" in u for u in reqs), reqs or "nenhuma requisição externa")
         check("UX-01", "Após enviar: aviso de confirmação e opção de copiar o pedido",
               "Copiar o pedido" in done and "confirmado depois da resposta" in done, done[:160])
         await ctx.close()

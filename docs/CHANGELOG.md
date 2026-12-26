@@ -1,6 +1,17 @@
 # Changelog
 
-## auditoria-producao (26/12/2026) — em revisão, não publicado
+## auditoria-producao (26/12/2026, 2ª rodada) — em revisão, não publicado
+### Decisões da proprietária aplicadas
+- Site só abre o WhatsApp: removida a gravação no Supabase (código e CSP).
+- Removido o campo “link de referência”.
+- Desconto de primeira encomenda: 10% → 5%, só sobre o bolo (código SUI5).
+- “50% na retirada” em todo o site e na mensagem.
+- CNPJ, nome, e-mail e horário de atendimento no rodapé, nos dados estruturados e nas páginas.
+- Regra de cancelamento e reembolso do sinal (cartão da página inicial, resumo do pedido e `/condicoes`).
+- Alergênicos: glúten, leite e ovos (cardápio, resumo do pedido, condições).
+- Páginas legais sem pendências, indexáveis e no sitemap.
+
+## auditoria-producao (26/12/2026, 1ª rodada)
 ### Segurança
 - CSP com hash, Permissions-Policy, X-Frame-Options DENY, COOP.
 - `cleanState()` valida o rascunho salvo; limites de tamanho; data máxima de 1 ano; caracteres de controle removidos da mensagem.

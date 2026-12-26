@@ -21,7 +21,7 @@ csp = "; ".join([
     "img-src 'self' data: blob:",
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self' https://fbauwszfgaqjpoqqzizy.supabase.co",
+    "connect-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "object-src 'none'",

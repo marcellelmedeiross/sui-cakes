@@ -1,34 +1,33 @@
 # Conformidade LGPD e CDC
 
-Isto não é parecer jurídico. As páginas criadas usam só fatos verificáveis do site; o que depende da proprietária está marcado como **[PENDENTE]** nas próprias páginas.
+Isto não é parecer jurídico. A regra de cancelamento foi redigida a pedido da proprietária; recomenda-se revisão por advogado.
 
-## Dados tratados (inventário)
+## Dados tratados
 
-| Dado | Onde | Finalidade | Base legal sugerida |
+| Dado | Onde | Finalidade | Base legal |
 |---|---|---|---|
-| Escolhas do pedido, data, horário, pagamento, observações, link | Navegador (rascunho), mensagem WhatsApp, Supabase (São Paulo) | Atender a encomenda | Art. 7º, V |
-| Nome | Mensagem, Supabase | Identificar o pedido | Art. 7º, V |
-| Endereço (só Uber Flash) | Mensagem, Supabase | Entrega | Art. 7º, V |
-| Fotos de referência | Só no aparelho da cliente | A cliente anexa no WhatsApp se quiser | — |
+| Escolhas do pedido, data, horário, pagamento, observações | Rascunho no navegador da cliente e mensagem no WhatsApp | Atender a encomenda | Art. 7º, V |
+| Nome | Mensagem no WhatsApp | Identificar o pedido | Art. 7º, V |
+| Endereço (só Uber Flash) | Mensagem no WhatsApp | Entrega | Art. 7º, V |
+| Fotos de referência | Só no aparelho da cliente | Ela anexa no WhatsApp se quiser | — |
 | IP e navegador | Logs da Vercel | Operação e segurança | Art. 7º, IX |
 
-Não há cookies, analytics, pixels nem rastreadores (teste PRIV-01: nenhum recurso externo carregado). As fontes do Google foram retiradas, então o IP do visitante não vai mais ao Google.
+O site não grava pedidos em banco de dados, não usa cookies, analytics nem rastreadores, e não carrega nada de fora (testes PRIV-01 e PRIV-02).
 
 ## Checklist
 
 | Item | Status |
 |---|---|
-| Política de privacidade publicada | PENDENTE — `privacidade.html` criada na branch; faltam dados da controladora, e-mail, prazo de retenção e prazo de resposta |
-| Identificação da controladora | PENDENTE |
-| Canal para direitos do titular (art. 18) | PENDENTE — WhatsApp já informado; e-mail a definir |
-| Prazo de retenção dos pedidos | PENDENTE — proprietária decide; depois, criar rotina de exclusão no Supabase |
-| Minimização de dados | APROVADO — só o necessário para o pedido; fotos não são enviadas |
-| Banner de cookies | NÃO APLICÁVEL — o site não usa cookies |
-| Segurança dos dados (art. 46) | APROVADO — ver `SECURITY_REPORT.md` |
-| Transferência internacional | NÃO VERIFICADO — Vercel (logs) e WhatsApp/Meta podem tratar dados fora do Brasil; citar na política se a proprietária confirmar |
-| Identificação do fornecedor (Dec. 7.962/2013, art. 2º) | PENDENTE |
-| Condições claras: preço, prazos, pagamento, entrega | APROVADO na branch — `condicoes.html` reúne as regras que já estavam no site |
-| Cancelamento e reembolso | PENDENTE — regra não existe; não foi inventada |
-| Direito de arrependimento (CDC art. 49) | PENDENTE — avaliar com advogado; produto perecível e personalizado |
-| Alergênicos | PENDENTE |
-| Preço final confirmado antes do pagamento | APROVADO — site e mensagem dizem que o valor é estimativa confirmada pela Sueli |
+| Política de privacidade | APROVADO na branch (`/privacidade`) |
+| Identificação da controladora (Sueli Pereira Leite, CNPJ 60.178.521/0001-65) | APROVADO |
+| Canal para direitos do titular (WhatsApp e e-mail; resposta em até 15 dias, art. 19) | APROVADO |
+| Retenção | APROVADO — o site não guarda dados; conversas no WhatsApp pelo tempo necessário ao atendimento e às obrigações legais |
+| Minimização | APROVADO — link de referência removido; fotos não saem do aparelho |
+| Banner de cookies | NÃO APLICÁVEL — sem cookies |
+| Transferência internacional (Vercel, WhatsApp/Meta) | NÃO VERIFICADO — citar na política se quiser máxima transparência |
+| Identificação do fornecedor (Dec. 7.962/2013) | APROVADO, exceto endereço físico completo (não informado; retirada combinada na confirmação) |
+| Preço, prazos, pagamento (Pix, cartão, dinheiro), retirada e entrega | APROVADO (`/condicoes`) |
+| Cancelamento e reembolso | APROVADO — tabela por prazo em `/condicoes#cancelamento` |
+| Direito de arrependimento (CDC art. 49) | PARCIAL — a regra devolve 100% até 24 h após o sinal (se a produção não começou) e com mais de 7 dias de antecedência. Produtos perecíveis e personalizados têm tratamento discutido na jurisprudência; validar com advogado |
+| Alergênicos (glúten, leite, ovos) | APROVADO |
+| Valor final confirmado antes do pagamento | APROVADO |

@@ -1,9 +1,9 @@
 # Relatório de testes
 
-Execução: 26/12/2026, Chrome headless (Playwright), servidor local `tests/server.py` que aplica os cabeçalhos do `vercel.json`. WhatsApp e Supabase interceptados: nada real enviado ou gravado.
+Execução: 26/12/2026, Chrome headless (Playwright), servidor local `tests/server.py` que aplica os cabeçalhos do `vercel.json`. WhatsApp interceptado: nada real enviado.
 Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py` · Resultado bruto: `tests/results.json`
 
-**Resultado: 23 de 23 aprovados.**
+**Resultado: 26 de 26 aprovados** (2ª rodada, após as decisões da proprietária).
 
 | ID | Teste | Status | Evidência |
 |---|---|---|---|
@@ -12,11 +12,14 @@ Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py`
 | QA-01 | Console sem erros | APROVADO | 0 erros |
 | SEC-H-* | X-Frame-Options, Permissions-Policy, nosniff, Referrer-Policy, COOP | APROVADO | 5 cabeçalhos |
 | FUN-01 | Black soma R$ 20 | APROVADO | bolo M: Black 370 · Baunilha 350 |
-| FUN-02 | 10% só pelo botão “Começar com 10% OFF” | APROVADO | 333 com botão (cheio 370); sem botão, sem cupom |
+| FUN-02 | 5% só pelo botão “Começar com 5% OFF” | APROVADO | 351 com botão (cheio 370); sem botão, sem cupom |
 | FUN-03 | Desconto some se começar por outro botão | APROVADO | |
 | FUN-04 | Mensagem diz “sujeito à confirmação da Sueli” | APROVADO | |
 | FUN-05 | Bentô sem Bem casado, com Massa branca | APROVADO | |
 | FUN-06 | Data: bloqueia ontem e máximo+1, aceita mínimo e máximo | APROVADO | 29/12/2026 a 29/12/2027 |
+| FUN-07 | Mensagem diz “50% na encomenda e 50% na retirada” | APROVADO | |
+| FUN-08 | Sem campo de link de referência | APROVADO | 0 campos |
+| PRIV-02 | Enviar o pedido não faz nenhuma requisição externa | APROVADO | só abre o WhatsApp |
 | SEC-03 | Limites de tamanho dos campos | APROVADO | nome 80 na tela; demais no código |
 | SEC-04 | HTML digitado no nome não executa | APROVADO | |
 | SEC-05 | Rascunho adulterado é descartado | APROVADO | XXL, recheio falso, nome 5000, data 1999, cupom falso, pagamento falso: todos limpos |
@@ -29,7 +32,6 @@ Comando: `CHROME=/usr/bin/google-chrome AXE=…/axe.min.js python3 tests/e2e.py`
 
 ## Não executado
 - Testes em Safari/iOS e Android reais: NÃO VERIFICADO (só Chrome headless em viewport de celular).
-- Gravação real no Supabase: NÃO VERIFICADO (projeto pausado).
 - Abertura real do WhatsApp: NÃO VERIFICADO (interceptado de propósito).
 - Leitor de tela real (VoiceOver/TalkBack): NÃO VERIFICADO.
 

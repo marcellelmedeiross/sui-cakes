@@ -3,7 +3,7 @@
     "id": "SEC-01",
     "teste": "Cabeçalho CSP presente",
     "status": "APROVADO",
-    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-AKuhJPAqf1sVUANZkdKz"
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-JNQDZRQrflsPoqXgfQ6X"
   },
   {
     "id": "SEC-02",
@@ -55,9 +55,9 @@
   },
   {
     "id": "FUN-02",
-    "teste": "Desconto de 10% só pelo botão 10% OFF",
+    "teste": "Desconto de 5% só pelo botão 5% OFF",
     "status": "APROVADO",
-    "evidencia": "com botão: 333 (cheio 370); sem botão: cupom=False"
+    "evidencia": "com botão: 351 (cheio 370); sem botão: cupom=False"
   },
   {
     "id": "FUN-03",
@@ -71,6 +71,14 @@
     "status": "APROVADO",
     "evidencia": [
       "*Valor estimado do bolo:* R$ 370 · sujeito à confirmação da Sueli"
+    ]
+  },
+  {
+    "id": "FUN-07",
+    "teste": "Mensagem: 50% na retirada",
+    "status": "APROVADO",
+    "evidencia": [
+      "*Pagamento:* 50% na encomenda e 50% na retirada"
     ]
   },
   {
@@ -105,8 +113,7 @@
     "evidencia": {
       "nome (tela)": 80,
       "end (código)": true,
-      "desc (código)": true,
-      "link (código)": true
+      "desc (código)": true
     }
   },
   {
@@ -129,6 +136,18 @@
       "pag": "",
       "i": 0
     }
+  },
+  {
+    "id": "FUN-08",
+    "teste": "Sem campo de link de referência",
+    "status": "APROVADO",
+    "evidencia": "campos #link encontrados: 0"
+  },
+  {
+    "id": "PRIV-02",
+    "teste": "Enviar o pedido não grava nada fora: só abre o WhatsApp",
+    "status": "APROVADO",
+    "evidencia": "nenhuma requisição externa"
   },
   {
     "id": "UX-01",
