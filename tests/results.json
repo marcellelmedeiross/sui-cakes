@@ -3,7 +3,7 @@
     "id": "SEC-01",
     "teste": "Cabeçalho CSP presente",
     "status": "APROVADO",
-    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-kK7TmFEHKUXzSkI6Fk28"
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-QxRWonqBMM0wG79/Gn84"
   },
   {
     "id": "SEC-02",
@@ -96,8 +96,8 @@
     "teste": "Data: bloqueia passado e além do limite, aceita mínimo e máximo",
     "status": "APROVADO",
     "evidencia": {
-      "min": "2026-12-29",
-      "max": "2027-12-29",
+      "min": "2026-12-30",
+      "max": "2027-12-30",
       "botão liberado": {
         "ontem": false,
         "min": true,
@@ -245,8 +245,8 @@
     "evidencia": {
       "t": "Sui Cakes · Bolos personalizados em Lauro de Freitas e Salvador",
       "d": "Confeitaria artesanal da Sueli em Lauro de Freitas e Salvador. Bolos personalizados em chantininho, long cake, bentô, cupcakes e bolos caseiros. Monte seu bolo, veja o valor estimado e envie o pedido pelo WhatsApp.",
-      "c": "https://sui-cakes.vercel.app/",
-      "og": "https://sui-cakes.vercel.app/og.jpg",
+      "c": "https://suicakes.com.br/",
+      "og": "https://suicakes.com.br/og.jpg",
       "ld": true,
       "h1": 3,
       "ext": []

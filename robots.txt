@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sui-cakes.vercel.app/sitemap.xml
+Sitemap: https://suicakes.com.br/sitemap.xml

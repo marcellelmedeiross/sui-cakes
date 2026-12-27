@@ -263,7 +263,7 @@ async def main():
         await pg.goto(U + "/"); meta = await pg.evaluate("""({t:document.title,d:document.querySelector('meta[name=description]')?.content,
             c:document.querySelector('link[rel=canonical]')?.href,og:document.querySelector('meta[property="og:image"]')?.content,
             ld:!!document.querySelector('script[type="application/ld+json"]'),h1:document.querySelectorAll('h1').length,
-            ext:[...document.querySelectorAll('link[href^=http],script[src^=http]')].map(e=>e.href||e.src).filter(u=>!u.includes('127.0.0.1')&&!u.includes('sui-cakes.vercel.app'))})""")
+            ext:[...document.querySelectorAll('link[href^=http],script[src^=http]')].map(e=>e.href||e.src).filter(u=>!u.includes('127.0.0.1')&&!u.includes('sui-cakes.vercel.app')&&!u.includes('suicakes.com.br'))})""")
         check("SEO-02", "Título, descrição, canonical, Open Graph e dados estruturados", all([meta["t"], meta["d"], meta["c"], meta["og"], meta["ld"]]), meta)
         check("PRIV-01", "Nenhum recurso externo carregado (fontes locais, sem rastreadores)", not meta["ext"], meta["ext"] or "nenhum")
         await ctx.close()
