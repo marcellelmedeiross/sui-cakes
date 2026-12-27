@@ -3,7 +3,7 @@
     "id": "SEC-01",
     "teste": "Cabeçalho CSP presente",
     "status": "APROVADO",
-    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-QxRWonqBMM0wG79/Gn84"
+    "evidencia": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-R1saoMj77jN/0NrwVp4k"
   },
   {
     "id": "SEC-02",
